@@ -1,0 +1,17 @@
+<h2>Entrar</h2>
+
+<form (ngSubmit)="entrar()" class="form">
+  <label for="usuario">Usuário</label>
+  <input id="usuario" name="usuario" type="text"
+         [ngModel]="usuario()" (ngModelChange)="usuario.set($event)">
+
+  <label for="senha">Senha</label>
+  <input id="senha" name="senha" type="password"
+         [ngModel]="senha()" (ngModelChange)="senha.set($event)">
+
+  @if (erro()) {
+    <small class="erro" role="alert">{{ erro() }}</small>
+  }
+
+  <button type="submit">Entrar</button>
+</form>

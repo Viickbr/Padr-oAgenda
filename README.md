@@ -240,3 +240,12 @@ padrao/
 > rigoroso com `null`, `undefined` e tipos implícitos, e é a origem de boa parte
 > dos sublinhados vermelhos. **Não desligue.** Os erros não somem quando você o
 > desliga — eles só deixam de ser avisados, e voltam em tempo de execução.
+
+---
+
+## 9. Atividades acrescentadas ao projeto
+
+- **Pipes** (`src/app/pipes/`, `evento/`, `participantes/`): `telefone`, `formaPagamento`, `iniciais`, `diasPara` e, do desafio, `titulo`, `resumo` e `mascaraEmail`, cada um com `.spec.ts`. Rotas `/eventos` e `/eventos/:id/participantes`. Respostas das questões em `RESPOSTAS_PIPES.md`.
+- **Interceptors** (`src/app/core/`, `src/app/pages/`): `AuthService`, `CepService`, `authInterceptor`, `erroInterceptor` e as telas `/entrar` e `/perfil`. Login de treino da DummyJSON: `emilys` / `emilyspass`.
+- Explicação do projeto inteiro, aula por aula: `EXPLICACOES_PROJETO.md`.
+- Foi acrescentado o `.gitignore` (o repositório não tinha), para o `node_modules` nunca ir para o GitHub.

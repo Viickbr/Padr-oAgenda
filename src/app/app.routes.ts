@@ -4,6 +4,8 @@ import { Pessoa } from './pessoa/pessoa';
 import { Padrao } from './padrao/padrao';
 import { EventoLista } from './evento/evento';
 import { ParticipantesLista } from './participantes/participantes';
+import { Entrar } from './pages/entrar/entrar';
+import { Perfil } from './pages/perfil/perfil';
 import { NaoEncontrada } from './nao-encontrada/nao-encontrada';
 
 export const routes: Routes = [
@@ -12,6 +14,8 @@ export const routes: Routes = [
   { path: 'home',   component: Home },
   { path: 'pessoa', component: Pessoa },
   { path: 'padrao', component: Padrao },
+  { path: 'entrar', component: Entrar },
+  { path: 'perfil', component: Perfil },
   { path: 'eventos', component: EventoLista },
   { path: 'eventos/:id/participantes', component: ParticipantesLista },
 

@@ -1,0 +1,21 @@
+@if (perfil(); as p) {
+  <h2>Olá, {{ p.firstName }} {{ p.lastName }}</h2>
+  <p>{{ p.email }}</p>
+} @else {
+  <p>Carregando perfil…</p>
+}
+
+<h3>Buscar CEP</h3>
+<form (ngSubmit)="buscarCep()" class="form">
+  <label for="cep">CEP</label>
+  <input id="cep" name="cep" type="text" placeholder="00000-000"
+         [ngModel]="cep()" (ngModelChange)="cep.set($event)">
+  <button type="submit">Buscar</button>
+</form>
+
+@if (endereco(); as e) {
+  <p class="endereco">{{ e.rua }}, {{ e.bairro }}, {{ e.cidade }}/{{ e.uf }}</p>
+}
+@if (mensagemCep()) {
+  <small class="erro" role="alert">{{ mensagemCep() }}</small>
+}
