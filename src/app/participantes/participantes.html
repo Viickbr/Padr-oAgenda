@@ -1,0 +1,20 @@
+<p><a routerLink="/eventos">← Voltar para eventos</a></p>
+
+@if (evento) {
+  <h2>{{ evento.titulo }}</h2>
+  <p>{{ evento.data | date:'dd/MM/yyyy' }} · {{ evento.data | diasPara }}</p>
+
+  @for (p of participantes; track p.id) {
+    <div class="participante">
+      <span class="avatar">{{ p.descricao | iniciais }}</span>
+      <b>{{ p.descricao.trim() }}</b>
+      <span>{{ p.telefone | telefone }}</span>
+      <span>{{ p.formaPagamento | formaPagamento }}</span>
+      <span class="email">{{ p.email | mascaraEmail }}</span>
+    </div>
+  } @empty {
+    <p>Nenhum participante neste evento.</p>
+  }
+} @else {
+  <p>Evento não encontrado.</p>
+}

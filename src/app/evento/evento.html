@@ -1,0 +1,22 @@
+<h2>Eventos</h2>
+
+@for (e of eventos; track e.id) {
+  <article class="cartao">
+    <header>
+      <h3>{{ e.titulo }}</h3>
+      <span class="data">{{ e.data | date:'dd/MM/yyyy' }} · {{ e.data | diasPara }}</span>
+    </header>
+
+    <p class="detalhe">{{ e.data | date:"EEEE, d 'de' MMMM" }}</p>
+    <p class="resumo">{{ e.descricao | resumo:40 }}</p>
+
+    <ul>
+      <li>Local: <strong>{{ e.local | uppercase }}</strong></li>
+      <li>Vagas: <strong>{{ e.vagas | number }}</strong></li>
+    </ul>
+
+    <a [routerLink]="['/eventos', e.id, 'participantes']">Ver participantes</a>
+  </article>
+} @empty {
+  <p>Nenhum evento cadastrado.</p>
+}
